@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# HarvestIQ client data - do not commit
+data/raw/*.csv
+data/*.duckdb
