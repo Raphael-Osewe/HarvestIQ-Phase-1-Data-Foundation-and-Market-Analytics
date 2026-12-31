@@ -56,3 +56,17 @@ Current official price records for both required districts were successfully ver
 The normal download route was blocked by account phone-verification issues. Other approved/public routes investigated either did not return the required combination, required authorization, had unusable filtering, returned an access error, or exposed an outdated 2023 dataset.
 
 The access issues were reported to the team and mentor before the Week 3 deadline. No unverified data, arrival quantities, missing-day results, download dates, or checksum values have been fabricated.
+
+## 31 December 2026 Follow-up
+
+The Government of India Open Government Data preview was checked again for the required period of 1 December 2025 through 30 November 2026.
+
+For Tamil Nadu, Erode district, and Turmeric, the preview returned 353 records. Visible records included Chithode APMC, Local grade, and Other variety, with arrival date, minimum price, maximum price, and modal price fields.
+
+The Government of India preview therefore continues to confirm that current-period Turmeric price records are available for Erode. The preview does not provide the required arrival quantity field.
+
+The download option was also tested again. Downloading the original public file remains blocked by the site's account/phone-verification requirement, so no raw Government of India file was saved or modified.
+
+CEDA Agri-Market Data was also retried as an approved alternative source. The required Turmeric, Tamil Nadu, and Erode filters were available, but the date controls did not retain the required 2025-2026 range after repeated attempts and a browser refresh.
+
+No preview records have been manually converted into a raw source file. Missing-market-day calculations and SHA-256 checksum verification remain pending until the complete original public files can be obtained.
