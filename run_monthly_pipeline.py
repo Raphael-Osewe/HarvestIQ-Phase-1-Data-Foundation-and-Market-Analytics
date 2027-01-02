@@ -712,6 +712,53 @@ def main():
 
     summary = pd.DataFrame(monthly_results)
 
+    # --------------------------------------------------
+    # GENERATE MONTHLY EXECUTION LOGS
+    # --------------------------------------------------
+
+    log_dir = BASE_DIR / "reports" / "run_logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+
+    for result in monthly_results:
+
+        log_file = log_dir / (
+            result["file"].replace(".csv", ".log")
+        )
+
+        log_content = f"""
+HARVESTIQ MONTHLY PIPELINE RUN
+==============================
+
+Source file: {result["file"]}
+Run timestamp: {pd.Timestamp.now()}
+
+ROW COUNTS
+----------
+Source rows: {result["rows"]}
+Loaded rows: {result["loaded"]}
+Set-aside rows: {result["set_aside"]}
+Review-required rows: {result["review_required"]}
+Accounted rows: {result["accounted_rows"]}
+
+VALIDATION
+----------
+Columns checked: {result["columns_checked"]}
+Columns passed: {result["passed_columns"]}
+Columns failed: {result["failed_columns"]}
+Unique validation-failed rows: {result["unique_validation_failed_rows"]}
+
+FINAL RESULT
+------------
+Status: {result["status"]}
+"""
+
+        log_file.write_text(
+            log_content.strip() + "\n",
+            encoding="utf-8"
+        )
+
+    print(f"Monthly execution logs saved: {log_dir}")
+
     summary_path = BASE_DIR / "reports" / "annual_summary.csv"
     summary_path.parent.mkdir(parents=True, exist_ok=True)
 
