@@ -1,0 +1,6 @@
+PARTY_CODE,transaction_count,average_payment_days,maximum_payment_days,minimum_payment_days
+C1,46,6.891304347826087,21.0,0.0
+D1,45,6.822222222222222,21.0,0.0
+E1,45,6.5777777777777775,21.0,0.0
+U1,45,5.933333333333334,21.0,0.0
+X1,89,7.696629213483146,21.0,0.0

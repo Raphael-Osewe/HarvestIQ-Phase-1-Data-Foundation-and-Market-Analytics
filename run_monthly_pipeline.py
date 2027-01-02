@@ -1,4 +1,5 @@
-
+from validation.validation_rules import VALIDATION_RULES
+from validation.quantity_conversion import convert_to_quintal
 import re
 from pathlib import Path
 
@@ -14,6 +15,8 @@ from validation.validation_rules import VALIDATION_RULES
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "raw"
 REPORT_DIR = BASE_DIR / "reports" / "monthly"
+CLEAN_DIR = BASE_DIR / "data" / "clean"
+CLEAN_DIR.mkdir(parents=True, exist_ok=True)
 
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -566,6 +569,41 @@ def process_month(data_file):
     )
 
     accounted_rows = loaded + set_aside + review_required
+
+    # --------------------------------------------------
+    # 6. CREATE STANDARDISED CLEAN DATA
+    # --------------------------------------------------
+
+    # Only export rows that passed validation and were loaded.
+    clean_df = df.loc[
+        accounting["STATUS"].eq("LOADED")
+    ].copy()
+
+    # Convert every quantity into Quintals.
+    clean_df["QTY"] = [
+        convert_to_quintal(qty, unit)
+        for qty, unit in zip(clean_df["QTY"], clean_df["UNIT"])
+    ]
+
+    # Use one standard unit name.
+    clean_df["UNIT"] = "Qtl"
+
+    # Do not expose raw personal identifiers in this interim output.
+    clean_df = clean_df.drop(
+        columns=[
+            "PARTY_CODE",
+            "PARTY_NAME",
+            "MOBILE",
+            "VILLAGE",
+        ],
+        errors="ignore",
+    )
+
+    clean_file = CLEAN_DIR / f"{month_name}_clean.csv"
+
+    clean_df.to_csv(clean_file, index=False)
+
+    print("Clean data saved:", clean_file.name)
 
     print("\nMONTHLY SUMMARY")
     print("----------------")

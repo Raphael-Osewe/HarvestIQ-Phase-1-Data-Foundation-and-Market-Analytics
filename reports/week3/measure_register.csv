@@ -1,0 +1,8 @@
+Requirement,Measure,Result_rows,Status
+R12,Purchase price,537,Calculated; market comparison pending
+R13,Buyer sale price,184,Calculated for records with buyer codes
+R14,Payment delays,5,Calculated for paid sales with valid dates
+R15,Weekly arrivals and prices,0,Blocked: public market data missing
+R16,Month-end stock,756,Calculated; raw variety/grade categories retained
+R17,Holding gain,0,Blocked: Erode benchmark prices missing
+R18,Old-crop stock,221,Explicit Old labels only
