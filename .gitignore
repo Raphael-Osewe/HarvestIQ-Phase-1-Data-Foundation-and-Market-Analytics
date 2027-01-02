@@ -228,3 +228,12 @@ data/**/*.csv
 
 # Generated validation reports
 reports/
+
+data/raw/
+!reports/
+!reports/week3/
+!reports/week3/*.csv
+# Allow only Week 3 deliverables
+!reports/
+!reports/week3/
+!reports/week3/*.csv
