@@ -237,3 +237,41 @@ data/raw/
 !reports/
 !reports/week3/
 !reports/week3/*.csv
+# HarvestIQ generated transaction-level and diagnostic reports
+/reports/*
+!/reports/week3/
+!/reports/week3/*.csv
+
+# Approved aggregate dashboard reports
+!/reports/annual_summary.csv
+!/reports/quality/
+!/reports/quality/curcumin_quality_report.csv
+
+# Local Playwright QA screenshots
+/qa_screenshots/
+# HarvestIQ generated transaction-level and diagnostic reports
+/reports/*
+!/reports/week3/
+!/reports/week3/*.csv
+
+# Approved aggregate dashboard reports
+!/reports/annual_summary.csv
+!/reports/quality/
+!/reports/quality/curcumin_quality_report.csv
+
+# Local Playwright QA screenshots
+/qa_screenshots/
+
+# Include aggregate monthly execution logs for dashboard
+!/reports/run_logs/
+!/reports/run_logs/*.log
+# Public aggregated market analytics required by dashboard
+!/data/analytics/
+!/data/analytics/market/
+!/data/analytics/market/erode_weekly.csv
+!/data/analytics/market/nizamabad_weekly.csv
+# Public aggregated market analytics required by dashboard
+!/data/analytics/
+!/data/analytics/market/
+!/data/analytics/market/erode_weekly.csv
+!/data/analytics/market/nizamabad_weekly.csv

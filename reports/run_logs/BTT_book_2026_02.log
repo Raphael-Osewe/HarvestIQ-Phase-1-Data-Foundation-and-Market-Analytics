@@ -1,0 +1,24 @@
+HARVESTIQ MONTHLY PIPELINE RUN
+==============================
+
+Source file: BTT_book_2026_02.csv
+Run timestamp: 2027-01-02 20:14:04.472329
+
+ROW COUNTS
+----------
+Source rows: 274
+Loaded rows: 170
+Set-aside rows: 2
+Review-required rows: 102
+Accounted rows: 274
+
+VALIDATION
+----------
+Columns checked: 18
+Columns passed: 17
+Columns failed: 1
+Unique validation-failed rows: 101
+
+FINAL RESULT
+------------
+Status: VALIDATION_ERRORS
